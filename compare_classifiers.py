@@ -62,9 +62,9 @@ def compare_classifiers():
         
         # Show if they agree
         if keyword_intent == ml_intent:
-            print("✅ AGREEMENT")
+            print(" AGREEMENT")
         else:
-            print("❌ DISAGREEMENT")
+            print(" DISAGREEMENT")
         
         # Show detailed scores for disagreement cases
         if keyword_intent != ml_intent:
@@ -101,28 +101,28 @@ def demonstrate_ml_advantages():
         ("Can you provide general information about sustainable farming practices", "general_inquiry"),
         
         # Hindi queries
-        ("मेरी फसल में रोग लग गया है", "crop_advice"),
-        ("गेहूं का भाव क्या है आज", "price_query"),
-        ("सरकारी योजना कैसे मिलेगी", "policy_query"),
-        ("आज का मौसम कैसा है", "weather_query"),
-        ("ट्रैक्टर में समस्या आ गई है", "technical_support"),
-        ("खेती के बारे में जानकारी चाहिए", "general_inquiry"),
+        ("      ", "crop_advice"),
+        ("     ", "price_query"),
+        ("   ", "policy_query"),
+        ("    ", "weather_query"),
+        ("     ", "technical_support"),
+        ("     ", "general_inquiry"),
         
         # Code-mixed queries (Hindi + English)
-        ("मेरे crops में disease लग गया है", "crop_advice"),
-        ("wheat का price क्या है mandi में", "price_query"),
-        ("government scheme कैसे apply करें", "policy_query"),
-        ("weather forecast कैसा है आज", "weather_query"),
-        ("tractor में problem आ गई है", "technical_support"),
-        ("farming के बारे में information चाहिए", "general_inquiry"),
+        (" crops  disease   ", "crop_advice"),
+        ("wheat  price   mandi ", "price_query"),
+        ("government scheme  apply ", "policy_query"),
+        ("weather forecast   ", "weather_query"),
+        ("tractor  problem   ", "technical_support"),
+        ("farming    information ", "general_inquiry"),
         
         # Complex Hindi queries
-        ("मेरी गेहूं की फसल में पीले पत्ते आ रहे हैं और पौधे सूख रहे हैं", "crop_advice"),
-        ("आज के मंडी में धान का क्या भाव है और कल का क्या रहेगा", "price_query"),
-        ("पीएम किसान योजना में कैसे आवेदन करना है और कौन सी डॉक्यूमेंट्स चाहिए", "policy_query"),
-        ("अगले हफ्ते बारिश का मौसम कैसा रहेगा और खेती के लिए क्या सही होगा", "weather_query"),
-        ("मेरे सिंचाई सिस्टम में कुछ तकनीकी समस्या आ गई है", "technical_support"),
-        ("जैविक खेती के बारे में पूरी जानकारी और इसके फायदे क्या हैं", "general_inquiry")
+        ("              ", "crop_advice"),
+        ("             ", "price_query"),
+        ("            ", "policy_query"),
+        ("             ", "weather_query"),
+        ("         ", "technical_support"),
+        ("           ", "general_inquiry")
     ]
     
     print(f"\nTesting {len(challenging_cases)} challenging queries...")
@@ -137,7 +137,7 @@ def demonstrate_ml_advantages():
         if is_correct:
             correct += 1
         
-        status = "✅" if is_correct else "❌"
+        status = "" if is_correct else ""
         print(f"{status} Query: {query[:60]}...")
         print(f"   Expected: {expected_intent}")
         print(f"   Predicted: {predicted_intent} (confidence: {confidence:.3f})")
@@ -175,9 +175,9 @@ def show_learning_capability():
     print(f"Result: {new_intent} (confidence: {new_conf:.3f})")
     
     if new_intent == "technical_support":
-        print("✅ Successfully learned!")
+        print(" Successfully learned!")
     else:
-        print("❌ Still needs more training examples")
+        print(" Still needs more training examples")
 
 
 def test_hindi_queries():
@@ -194,28 +194,28 @@ def test_hindi_queries():
     # Hindi test cases
     hindi_cases = [
         # Pure Hindi queries
-        ("मेरी फसल में रोग लग गया है", "crop_advice"),
-        ("गेहूं का भाव क्या है आज", "price_query"),
-        ("सरकारी योजना कैसे मिलेगी", "policy_query"),
-        ("आज का मौसम कैसा है", "weather_query"),
-        ("ट्रैक्टर में समस्या आ गई है", "technical_support"),
-        ("खेती के बारे में जानकारी चाहिए", "general_inquiry"),
+        ("      ", "crop_advice"),
+        ("     ", "price_query"),
+        ("   ", "policy_query"),
+        ("    ", "weather_query"),
+        ("     ", "technical_support"),
+        ("     ", "general_inquiry"),
         
         # Code-mixed queries
-        ("मेरे crops में disease लग गया है", "crop_advice"),
-        ("wheat का price क्या है mandi में", "price_query"),
-        ("government scheme कैसे apply करें", "policy_query"),
-        ("weather forecast कैसा है आज", "weather_query"),
-        ("tractor में problem आ गई है", "technical_support"),
-        ("farming के बारे में information चाहिए", "general_inquiry"),
+        (" crops  disease   ", "crop_advice"),
+        ("wheat  price   mandi ", "price_query"),
+        ("government scheme  apply ", "policy_query"),
+        ("weather forecast   ", "weather_query"),
+        ("tractor  problem   ", "technical_support"),
+        ("farming    information ", "general_inquiry"),
         
         # Complex Hindi queries
-        ("मेरी गेहूं की फसल में पीले पत्ते आ रहे हैं और पौधे सूख रहे हैं", "crop_advice"),
-        ("आज के मंडी में धान का क्या भाव है और कल का क्या रहेगा", "price_query"),
-        ("पीएम किसान योजना में कैसे आवेदन करना है", "policy_query"),
-        ("अगले हफ्ते बारिश का मौसम कैसा रहेगा", "weather_query"),
-        ("मेरे सिंचाई सिस्टम में कुछ तकनीकी समस्या आ गई है", "technical_support"),
-        ("जैविक खेती के बारे में पूरी जानकारी चाहिए", "general_inquiry")
+        ("              ", "crop_advice"),
+        ("             ", "price_query"),
+        ("       ", "policy_query"),
+        ("      ", "weather_query"),
+        ("         ", "technical_support"),
+        ("       ", "general_inquiry")
     ]
     
     print(f"\nTesting {len(hindi_cases)} Hindi and code-mixed queries...")
@@ -247,12 +247,12 @@ def test_hindi_queries():
         
         # Display results
         print(f"Expected: {expected}")
-        print(f"Keyword:  {keyword_intent} (confidence: {keyword_conf:.3f}) {'✅' if keyword_right else '❌'}")
-        print(f"ML:       {ml_intent} (confidence: {ml_conf:.3f}) {'✅' if ml_right else '❌'}")
+        print(f"Keyword:  {keyword_intent} (confidence: {keyword_conf:.3f}) {'' if keyword_right else ''}")
+        print(f"ML:       {ml_intent} (confidence: {ml_conf:.3f}) {'' if ml_right else ''}")
         
         # Show disagreement
         if keyword_intent != ml_intent:
-            print("⚠️  DISAGREEMENT between methods")
+            print("  DISAGREEMENT between methods")
     
     # Final accuracy comparison
     print(f"\n" + "=" * 50)
@@ -262,11 +262,11 @@ def test_hindi_queries():
     print(f"ML-based:      {ml_correct}/{len(hindi_cases)} ({ml_correct/len(hindi_cases):.1%})")
     
     if ml_correct > keyword_correct:
-        print("✅ ML-based classifier performs better on Hindi queries!")
+        print(" ML-based classifier performs better on Hindi queries!")
     elif keyword_correct > ml_correct:
-        print("❌ Keyword-based classifier performs better on Hindi queries!")
+        print(" Keyword-based classifier performs better on Hindi queries!")
     else:
-        print("🤝 Both methods perform equally on Hindi queries!")
+        print(" Both methods perform equally on Hindi queries!")
 
 
 def main():
@@ -300,3 +300,4 @@ def main():
 
 if __name__ == "__main__":
     main()
+

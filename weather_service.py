@@ -805,7 +805,7 @@ def main():
         print("-" * 40)
         avg_temp = sum([h['temperature']['avg'] for h in historical]) / len(historical) if historical else 0
         total_precip = sum([h['precipitation'] for h in historical]) if historical else 0
-        print(f"Average Temperature: {avg_temp:.1f}°C")
+        print(f"Average Temperature: {avg_temp:.1f}C")
         print(f"Total Precipitation: {total_precip:.1f} mm")
         print()
     
@@ -816,7 +816,7 @@ def main():
         print("-" * 35)
         for day in forecast[:3]:  # Show first 3 days
             print(f"{day['date']}: {day['condition']} - "
-                  f"Temp: {day['temperature']['min']:.1f}°C to {day['temperature']['max']:.1f}°C, "
+                  f"Temp: {day['temperature']['min']:.1f}C to {day['temperature']['max']:.1f}C, "
                   f"Precip: {day['precipitation']['probability']:.0f}%")
         print()
     
@@ -839,3 +839,4 @@ def main():
 
 if __name__ == "__main__":
     main()
+

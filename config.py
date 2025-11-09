@@ -29,13 +29,14 @@ def validate_config():
         missing_keys.append("GROQ_API_KEY")
     
     if missing_keys:
-        print("⚠️  Missing required environment variables:")
+        print("  Missing required environment variables:")
         for key in missing_keys:
             print(f"   - {key}")
-        print("\n💡 To set environment variables:")
+        print("\n To set environment variables:")
         print("   PowerShell: $env:GROQ_API_KEY='your_api_key'")
         print("   Command Prompt: set GROQ_API_KEY=your_api_key")
         print("   Or create a .env file with: GROQ_API_KEY=your_api_key")
         return False
     
     return True
+

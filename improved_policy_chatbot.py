@@ -322,7 +322,7 @@ class ImprovedPolicyProcessor:
     def search_and_synthesize(self, query: str, top_k: int = 5) -> str:
         """Search database and synthesize a comprehensive answer"""
         if self.section_embeddings is None or not self.documents:
-            return "❌ Database not loaded."
+            return " Database not loaded."
         
         # Encode query
         query_embedding = self.model.encode([query])
@@ -347,7 +347,7 @@ class ImprovedPolicyProcessor:
                 filtered_sections.append((section, similarity))
         
         if not filtered_sections:
-            return "❌ No relevant information found for your query. Please try rephrasing your question."
+            return " No relevant information found for your query. Please try rephrasing your question."
         
         # Sort by similarity
         filtered_sections.sort(key=lambda x: x[1], reverse=True)
@@ -366,15 +366,15 @@ class ImprovedPolicyProcessor:
     
     def _synthesize_definition(self, query: str, sections: List[tuple]) -> str:
         """Synthesize definition answer"""
-        answer = f"📋 **Answer to: '{query}'**\n\n"
+        answer = f" **Answer to: '{query}'**\n\n"
         
         # Get the best matching section
         best_section, best_score = sections[0]
         
         answer += "**Definition/Overview:**\n"
         answer += f"{best_section.content[:600]}\n\n"
-        answer += f"📄 Source: {best_section.source_file}\n"
-        answer += f"🎯 Relevance Score: {best_score:.3f}\n\n"
+        answer += f" Source: {best_section.source_file}\n"
+        answer += f" Relevance Score: {best_score:.3f}\n\n"
         
         # Add additional context if available
         if len(sections) > 1:
@@ -387,48 +387,48 @@ class ImprovedPolicyProcessor:
     
     def _synthesize_procedure(self, query: str, sections: List[tuple]) -> str:
         """Synthesize procedure answer"""
-        answer = f"📋 **Answer to: '{query}'**\n\n"
+        answer = f" **Answer to: '{query}'**\n\n"
         
         answer += "**Application Process/Procedure:**\n"
         
         for i, (section, score) in enumerate(sections[:3], 1):
             answer += f"{i}. {section.content[:300]}...\n"
-            answer += f"   📄 Source: {section.source_file} (Score: {score:.3f})\n\n"
+            answer += f"    Source: {section.source_file} (Score: {score:.3f})\n\n"
         
         return answer
     
     def _synthesize_benefits(self, query: str, sections: List[tuple]) -> str:
         """Synthesize benefits answer"""
-        answer = f"📋 **Answer to: '{query}'**\n\n"
+        answer = f" **Answer to: '{query}'**\n\n"
         
         answer += "**Benefits & Support Available:**\n"
         
         for i, (section, score) in enumerate(sections[:3], 1):
-            answer += f"• {section.content[:250]}...\n"
-            answer += f"  📄 Source: {section.source_file} (Score: {score:.3f})\n\n"
+            answer += f" {section.content[:250]}...\n"
+            answer += f"   Source: {section.source_file} (Score: {score:.3f})\n\n"
         
         return answer
     
     def _synthesize_eligibility(self, query: str, sections: List[tuple]) -> str:
         """Synthesize eligibility answer"""
-        answer = f"📋 **Answer to: '{query}'**\n\n"
+        answer = f" **Answer to: '{query}'**\n\n"
         
         answer += "**Eligibility Criteria:**\n"
         
         for i, (section, score) in enumerate(sections[:2], 1):
             answer += f"{i}. {section.content[:250]}...\n"
-            answer += f"   📄 Source: {section.source_file} (Score: {score:.3f})\n\n"
+            answer += f"    Source: {section.source_file} (Score: {score:.3f})\n\n"
         
         return answer
     
     def _synthesize_general(self, query: str, sections: List[tuple]) -> str:
         """Synthesize general answer"""
-        answer = f"📋 **Answer to: '{query}'**\n\n"
+        answer = f" **Answer to: '{query}'**\n\n"
         
         answer += "**Relevant Information:**\n"
         for i, (section, score) in enumerate(sections[:3], 1):
             answer += f"{i}. {section.content[:300]}...\n"
-            answer += f"   📄 Source: {section.source_file} (Score: {score:.3f})\n\n"
+            answer += f"    Source: {section.source_file} (Score: {score:.3f})\n\n"
         
         return answer
 
@@ -447,7 +447,7 @@ class GroqClient:
     def generate_response(self, query: str, context: str, model: str = "llama3-8b-8192") -> str:
         """Generate response using Groq API"""
         if not self.api_key:
-            return "❌ GROQ_API_KEY not found. Please set your Groq API key."
+            return " GROQ_API_KEY not found. Please set your Groq API key."
         
         try:
             prompt = f"""You are a helpful government policy assistant. Based on the following context from policy documents, answer the user's question accurately and comprehensively.
@@ -491,10 +491,10 @@ Answer:"""
             
         except requests.exceptions.RequestException as e:
             logger.error(f"Groq API error: {e}")
-            return f"❌ Error connecting to Groq API: {e}"
+            return f" Error connecting to Groq API: {e}"
         except Exception as e:
             logger.error(f"Error generating response: {e}")
-            return f"❌ Error generating response: {e}"
+            return f" Error generating response: {e}"
 
 class ImprovedPolicyChatbot:
     """Improved chatbot with better understanding and synthesis using Groq"""
@@ -515,20 +515,20 @@ class ImprovedPolicyChatbot:
     def ask_question(self, query: str) -> str:
         """Ask a question and get synthesized answer"""
         if not self.is_loaded:
-            return "❌ Database not loaded. Please build the database first."
+            return " Database not loaded. Please build the database first."
         
         return self.processor.search_and_synthesize(query)
     
     def ask_question_with_groq(self, query: str, top_k: int = 5) -> str:
         """Ask a question and get AI-generated answer using Groq"""
         if not self.is_loaded:
-            return "❌ Database not loaded. Please build the database first."
+            return " Database not loaded. Please build the database first."
         
         # Get relevant context from vector database
         context = self._get_context_for_query(query, top_k)
         
         if not context:
-            return "❌ No relevant information found for your query. Please try rephrasing your question."
+            return " No relevant information found for your query. Please try rephrasing your question."
         
         # Generate response using Groq
         return self.groq_client.generate_response(query, context)
@@ -576,18 +576,18 @@ class ImprovedPolicyChatbot:
     def get_statistics(self) -> str:
         """Get database statistics"""
         if not self.is_loaded:
-            return "❌ Database not loaded."
+            return " Database not loaded."
         
         total_sections = sum(len(doc.sections) for doc in self.processor.documents)
         total_docs = len(self.processor.documents)
         
-        stats = f"📊 **Improved Policy Database Statistics**\n\n"
-        stats += f"📚 Total Documents: {total_docs}\n"
-        stats += f"📄 Total Sections: {total_sections}\n"
-        stats += f"🔍 Embedding Dimension: {self.processor.embeddings.shape[1] if self.processor.embeddings is not None else 'N/A'}\n"
+        stats = f" **Improved Policy Database Statistics**\n\n"
+        stats += f" Total Documents: {total_docs}\n"
+        stats += f" Total Sections: {total_sections}\n"
+        stats += f" Embedding Dimension: {self.processor.embeddings.shape[1] if self.processor.embeddings is not None else 'N/A'}\n"
         
         # List documents with section counts
-        stats += f"\n📋 **Documents in Database:**\n"
+        stats += f"\n **Documents in Database:**\n"
         for i, doc in enumerate(self.processor.documents, 1):
             stats += f"{i}. {doc.title} ({len(doc.sections)} sections)\n"
         
@@ -596,25 +596,25 @@ class ImprovedPolicyChatbot:
     def run_interactive(self):
         """Run interactive chatbot"""
         print("=" * 70)
-        print("🏛️  IMPROVED GOVERNMENT POLICY CHATBOT WITH GROQ 🏛️")
+        print("  IMPROVED GOVERNMENT POLICY CHATBOT WITH GROQ ")
         print("=" * 70)
         
         if not self.is_loaded:
-            print("❌ No database loaded!")
-            print("💡 To build database: python improved_policy_chatbot.py --build pdfs")
+            print(" No database loaded!")
+            print(" To build database: python improved_policy_chatbot.py --build pdfs")
             return
         
-        print("✅ Improved database loaded successfully!")
+        print(" Improved database loaded successfully!")
         
         # Check if Groq is available
         if self.groq_client.api_key:
-            print("✅ Groq AI integration available!")
-            print("🤖 Use 'groq' command to switch to AI-powered responses")
+            print(" Groq AI integration available!")
+            print(" Use 'groq' command to switch to AI-powered responses")
         else:
-            print("⚠️  Groq API key not found. Set GROQ_API_KEY environment variable for AI responses")
+            print("  Groq API key not found. Set GROQ_API_KEY environment variable for AI responses")
         
-        print("\n💬 Ask questions about your policy documents!")
-        print("📝 Commands: 'stats', 'quit', 'help', 'groq', 'vector'")
+        print("\n Ask questions about your policy documents!")
+        print(" Commands: 'stats', 'quit', 'help', 'groq', 'vector'")
         print("-" * 70)
         
         # Track response mode
@@ -622,10 +622,10 @@ class ImprovedPolicyChatbot:
         
         while True:
             try:
-                user_input = input(f"\n🏛️ You ({'AI' if use_groq else 'Vector'}): ").strip()
+                user_input = input(f"\n You ({'AI' if use_groq else 'Vector'}): ").strip()
                 
                 if user_input.lower() in ['quit', 'exit', 'q']:
-                    print("👋 Goodbye!")
+                    print(" Goodbye!")
                     break
                 
                 elif user_input.lower() == 'stats':
@@ -634,30 +634,30 @@ class ImprovedPolicyChatbot:
                 elif user_input.lower() == 'groq':
                     if self.groq_client.api_key:
                         use_groq = True
-                        print("🤖 Switched to AI-powered responses using Groq")
+                        print(" Switched to AI-powered responses using Groq")
                     else:
-                        print("❌ Groq API key not available. Set GROQ_API_KEY environment variable")
+                        print(" Groq API key not available. Set GROQ_API_KEY environment variable")
                 
                 elif user_input.lower() == 'vector':
                     use_groq = False
-                    print("🔍 Switched to vector-based responses")
+                    print(" Switched to vector-based responses")
                 
                 elif user_input.lower() == 'help':
-                    print("\n📖 **Help**")
-                    print("• Ask specific questions about policies")
-                    print("• Examples:")
+                    print("\n **Help**")
+                    print(" Ask specific questions about policies")
+                    print(" Examples:")
                     print("  - 'What is PM Kisan scheme?'")
                     print("  - 'How to apply for crop insurance?'")
                     print("  - 'What are the benefits of soil health card?'")
                     print("  - 'Who is eligible for PMKSY?'")
-                    print("• Commands:")
+                    print(" Commands:")
                     print("  - 'groq': Switch to AI-powered responses")
                     print("  - 'vector': Switch to vector-based responses")
                     print("  - 'stats': See database statistics")
                     print("  - 'quit': Exit")
                 
                 elif user_input:
-                    print("🔄 Processing your question...")
+                    print(" Processing your question...")
                     start_time = time.time()
                     
                     if use_groq and self.groq_client.api_key:
@@ -666,14 +666,14 @@ class ImprovedPolicyChatbot:
                         answer = self.ask_question(user_input)
                     
                     end_time = time.time()
-                    print(f"\n🤖 Bot: {answer}")
-                    print(f"⚡ Response time: {end_time - start_time:.2f} seconds")
+                    print(f"\n Bot: {answer}")
+                    print(f" Response time: {end_time - start_time:.2f} seconds")
                 
             except KeyboardInterrupt:
-                print("\n👋 Goodbye!")
+                print("\n Goodbye!")
                 break
             except Exception as e:
-                print(f"❌ Error: {e}")
+                print(f" Error: {e}")
 
 sys.modules["__main__"].PolicyDocument = PolicyDocument
 sys.modules["__main__"].PolicySection = PolicySection
@@ -696,11 +696,11 @@ def main():
     if args.build:
         success = chatbot.build_database(args.build)
         if success:
-            print("✅ Improved database built successfully!")
+            print(" Improved database built successfully!")
             if args.interactive:
                 chatbot.run_interactive()
         else:
-            print("❌ Failed to build database")
+            print(" Failed to build database")
             return 1
     
     elif args.interactive:
@@ -710,9 +710,10 @@ def main():
         if chatbot.is_loaded:
             chatbot.run_interactive()
         else:
-            print("❌ No database found!")
-            print("💡 To build database: python improved_policy_chatbot.py --build pdfs")
-            print("💡 To run interactive: python improved_policy_chatbot.py --interactive")
+            print(" No database found!")
+            print(" To build database: python improved_policy_chatbot.py --build pdfs")
+            print(" To run interactive: python improved_policy_chatbot.py --interactive")
 
 if __name__ == "__main__":
     main()
+

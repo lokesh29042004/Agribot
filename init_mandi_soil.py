@@ -29,13 +29,13 @@ class AgriculturalDataManager:
             
             self.conn = sqlite3.connect(self.db_path)
             
-            # Load prices CSV → store into table 'mandi_prices'
+            # Load prices CSV  store into table 'mandi_prices'
             logger.info(f"Loading price data from {price_csv}")
             df_price = pd.read_csv(price_csv)
             df_price.to_sql("mandi_prices", self.conn, if_exists="replace", index=False)
             logger.info(f"Loaded {len(df_price)} price records")
             
-            # Load soil CSV → store into table 'soil_health'
+            # Load soil CSV  store into table 'soil_health'
             logger.info(f"Loading soil data from {soil_csv}")
             df_soil = pd.read_csv(soil_csv)
             df_soil.to_sql("soil_health", self.conn, if_exists="replace", index=False)
@@ -49,7 +49,7 @@ class AgriculturalDataManager:
             self.conn.commit()
             self.conn.close()
             
-            print("✅ Database initialized with prices and soil data")
+            print(" Database initialized with prices and soil data")
             return True
             
         except Exception as e:
@@ -82,8 +82,8 @@ class AgriculturalDataManager:
                     "modal_price": modal_price,
                     "min_price": min_price,
                     "max_price": max_price,
-                    "formatted": f"Latest {commodity} ({variety}) price in {city} ({market}) on {date}: ₹{modal_price}/quintal (Range: ₹{min_price}-₹{max_price})",
-                    "source": f"mandi_prices.csv → agri_data.db → mandi_prices table"
+                    "formatted": f"Latest {commodity} ({variety}) price in {city} ({market}) on {date}: {modal_price}/quintal (Range: {min_price}-{max_price})",
+                    "source": f"mandi_prices.csv  agri_data.db  mandi_prices table"
                 }
             else:
                 return {"error": f"No price data found for {crop} in {city}."}
@@ -138,7 +138,7 @@ class AgriculturalDataManager:
                     "boron": soil_data.get('B (%)', 0),
                     "sulfur": soil_data.get('S (%)', 0),
                     "formatted": f"Soil health for {city}: pH {soil_data.get('pH', 'N/A')}, Organic Carbon {soil_data.get('OC (%)', 'N/A')}%, Nitrogen {soil_data.get('N (kg/ha)', 'N/A')} kg/ha, Phosphorus {soil_data.get('P (kg/ha)', 'N/A')} kg/ha, Potassium {soil_data.get('K (kg/ha)', 'N/A')} kg/ha",
-                    "source": f"soil_health.csv → agri_data.db → soil_health table"
+                    "source": f"soil_health.csv  agri_data.db  soil_health table"
                 }
             else:
                 # Debug: Let's see what's actually in the database
@@ -190,7 +190,7 @@ class AgriculturalDataManager:
                         "change": price_change,
                         "change_percent": price_change_percent,
                         "latest_price": latest_price,
-                        "formatted": f"Price trend for {crop} in {city}: {'↗️ Increasing' if price_change > 0 else '↘️ Decreasing' if price_change < 0 else '→ Stable'} ({price_change_percent:.1f}% change)"
+                        "formatted": f"Price trend for {crop} in {city}: {' Increasing' if price_change > 0 else ' Decreasing' if price_change < 0 else ' Stable'} ({price_change_percent:.1f}% change)"
                     }
                 else:
                     return {
@@ -261,20 +261,20 @@ if __name__ == "__main__":
     price_csv = os.path.join(current_dir, "mandi_prices.csv")
     soil_csv = os.path.join(current_dir, "soil_health.csv")
     
-    print("🔧 Initializing Agricultural Database...")
-    print(f"📄 Price CSV: {price_csv}")
-    print(f"🌱 Soil CSV: {soil_csv}")
+    print(" Initializing Agricultural Database...")
+    print(f" Price CSV: {price_csv}")
+    print(f" Soil CSV: {soil_csv}")
     
     success = init_db(price_csv, soil_csv)
     
     if success:
-        print("\n✅ Database initialization completed!")
+        print("\n Database initialization completed!")
         
         # Test the database
         manager = AgriculturalDataManager()
         
         # Test price data
-        print("\n🧪 Testing price data...")
+        print("\n Testing price data...")
         test_cities = ["Mumbai", "Delhi", "Kanpur"]
         test_crops = ["Rice", "Wheat", "Cotton"]
         
@@ -282,21 +282,21 @@ if __name__ == "__main__":
             for crop in test_crops[:1]:  # Test with first crop
                 price_result = manager.get_latest_price(city, crop)
                 if "error" not in price_result:
-                    print(f"✅ {price_result['formatted']}")
+                    print(f" {price_result['formatted']}")
                 else:
-                    print(f"❌ {price_result['error']}")
+                    print(f" {price_result['error']}")
         
         # Test soil data
-        print("\n🧪 Testing soil data...")
+        print("\n Testing soil data...")
         for city in test_cities[:1]:
             soil_result = manager.get_soil_health(city)
             if "error" not in soil_result:
-                print(f"✅ {soil_result['formatted']}")
+                print(f" {soil_result['formatted']}")
             else:
-                print(f"❌ {soil_result['error']}")
+                print(f" {soil_result['error']}")
         
         # Show available data
-        print("\n📊 Available Data Summary:")
+        print("\n Available Data Summary:")
         cities = manager.get_available_cities()
         print(f"   Cities: {len(cities)} available")
         if cities:
@@ -308,5 +308,6 @@ if __name__ == "__main__":
             print(f"   Sample crops: {', '.join(crops[:5])}")
         
     else:
-        print("❌ Database initialization failed!")
+        print(" Database initialization failed!")
+
 

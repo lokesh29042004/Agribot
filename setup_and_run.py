@@ -42,19 +42,19 @@ def print_step(step_num, text):
 
 def print_success(text):
     """Print success message"""
-    print(f"{Colors.OKGREEN}✅ {text}{Colors.ENDC}")
+    print(f"{Colors.OKGREEN} {text}{Colors.ENDC}")
 
 def print_warning(text):
     """Print warning message"""
-    print(f"{Colors.WARNING}⚠️  {text}{Colors.ENDC}")
+    print(f"{Colors.WARNING}  {text}{Colors.ENDC}")
 
 def print_error(text):
     """Print error message"""
-    print(f"{Colors.FAIL}❌ {text}{Colors.ENDC}")
+    print(f"{Colors.FAIL} {text}{Colors.ENDC}")
 
 def print_info(text):
     """Print info message"""
-    print(f"{Colors.OKCYAN}ℹ️  {text}{Colors.ENDC}")
+    print(f"{Colors.OKCYAN}  {text}{Colors.ENDC}")
 
 def check_python_version():
     """Check if Python version is compatible"""
@@ -404,3 +404,4 @@ if __name__ == "__main__":
     except Exception as e:
         print_error(f"Unexpected error: {e}")
         sys.exit(1)
+

@@ -341,3 +341,4 @@ if __name__ == "__main__":
         for i, result in enumerate(results, 1):
             print(f"\n{i}. {result['source_file']} (Score: {result['similarity_score']:.3f})")
             print(f"   {result['content'][:200]}...")
+
